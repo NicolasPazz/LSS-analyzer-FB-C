@@ -14,3 +14,4 @@ Repositorio designado para los trabajos prácticos de la asignatura "Sintáxis y
 | - | Di FIlippo | Carla | cdifilippo@frba.utn.edu.ar          |
 | - | Garrone | Juan | jgarrone@frba.utn.edu.ar          |
 | - | Perez | Matias | mperezmendoza@frba.utn.edu.ar          |
+| - | Garcia Alonso | Aixa Caterina | agarciaalonso@frba.utn.edu.ar          |
