@@ -1,17 +1,15 @@
-# SSL - 2024 - K2051
-## Grupo Nº4
-Repositorio designado para los trabajos prácticos de la asignatura "Sintáxis y Semántica de los Lenguajes" perteneciente a la carrera de Ingeniería en Sistemas de Información dictada en la Universidad Tecnológica Nacional Facultad Regional Buenos Aires (UTN FRBA).
+# 🧠 Lexical, Syntax & Semantic Analyzer in C
 
-- ***Docente:*** Santiago Ferreiros Cabrera
-- ***Tutor asignado:*** Santiago Boero
+This project is part of the coursework for *"Syntax and Semantics of Programming Languages"* at UTN FRBA 🏫.
 
-### Integrantes del grupo
-| Legajo  | Apellido | Nombre | Correo electrónico institucional |
-| ------- | -------- | ------ | -------------------------------- |
-| - | Paz | Nicolas | -          |
-| - | Blanco Palomares | Santiago | sblancopalomares@frba.utn.edu.ar          |
-| - | Morosini | Pablo | pmorosini@frba.utn.edu.ar          |
-| - | Di FIlippo | Carla | cdifilippo@frba.utn.edu.ar          |
-| - | Garrone | Juan | jgarrone@frba.utn.edu.ar          |
-| - | Perez | Matias | mperezmendoza@frba.utn.edu.ar          |
-| - | Garcia Alonso | Aixa Caterina | agarciaalonso@frba.utn.edu.ar          |
+- 📜 **Flex** for lexical analysis
+- 🧩 **Bison** for syntax parsing
+- 🧠 Custom logic for semantic analysis
+- 💻 **C** as the programming language
+
+## 📌 Features
+
+- ✅ Token recognition and classification (keywords, operators, identifiers, etc.)
+- ✅ Parsing of grammar rules with proper error handling
+- ✅ Semantic checks such as type verification and scope validation
+- ✅ Error logging and reporting
