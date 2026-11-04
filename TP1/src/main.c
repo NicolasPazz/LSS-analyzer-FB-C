@@ -85,30 +85,43 @@ void categorizar(int estado, FILE* output_file) {
 void lexer(FILE* input_file, FILE* output_file) {
     int c;
     int estado = ESTADO_INICIAL;
+    int largo = 0; // caracteres leidos de la palabra actual
     while((c = fgetc(input_file)) != EOF){
+        if(c == ' ' || c == '	' || c == '
+' || c == '')
+            continue; // los espacios y saltos de linea no forman parte de la palabra
         if(c != CENTINELA){
             fputc(c, output_file);
             estado = cambiar_estado(estado, c);
+            largo++;
         }
         else{
-            categorizar(estado, output_file);
+            if(largo > 0)
+                categorizar(estado, output_file);
             estado = ESTADO_INICIAL;
+            largo = 0;
         }
     }
-    categorizar(estado, output_file);
+    if(largo > 0)
+        categorizar(estado, output_file);
 }
 
-int main() {
-    // Intenta abrir el archivo para lectura
-    FILE* input_file = fopen("entrada.txt", "r");
+int main(int argc, char* argv[]) {
+    // Uso: tp1 [entrada] [salida]. Por defecto: entrada.txt y salida.txt
+    const char* ruta_entrada = argc > 1 ? argv[1] : "entrada.txt";
+    const char* ruta_salida = argc > 2 ? argv[2] : "salida.txt";
+
+    FILE* input_file = fopen(ruta_entrada, "r");
     if(input_file == NULL) {
-        printf("Error al intentar abrir el archivo entrada.txt");
+        printf("Error al intentar abrir el archivo %s
+", ruta_entrada);
         return EXIT_FAILURE;
     }
 
-    FILE* output_file = fopen("salida.txt", "w");
+    FILE* output_file = fopen(ruta_salida, "w");
     if(output_file == NULL) {
-        printf("Error al intentar crear el archivo salida.txt");
+        printf("Error al intentar crear el archivo %s
+", ruta_salida);
         fclose(input_file); // Cerrar el archivo de entrada
         return EXIT_FAILURE;
     }

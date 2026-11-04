@@ -88,3 +88,6 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+# Generated program output
+salida.txt
+output.txt
