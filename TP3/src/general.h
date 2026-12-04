@@ -153,7 +153,7 @@ typedef struct NodoErrorSemantico {
     char *mensaje;
     int linea;
     int columna;
-    struct NodoSentencia *siguiente;
+    struct NodoErrorSemantico *siguiente;
 } NodoErrorSemantico;
 
 NodoErrorSemantico* crearNodoErrorSemantico(const char *mensaje, const int linea, const int columna);
