@@ -79,7 +79,7 @@ NodoSimbolo *crearNodoSimbolo(const char *nombre, tipoSimbolo tipo, int linea, i
     // Asignar memoria para el nuevo nodo de tipo NodoSimbolo
     NodoSimbolo *nuevo = (NodoSimbolo *)malloc(sizeof(NodoSimbolo));
     if (nuevo == NULL){
-        printf("Error: no se pudo asignar memoria para el nuevo nodo de simbolo.\n");
+        fprintf(stderr, "Error: no se pudo asignar memoria para el nuevo nodo de simbolo.\n");
         return NULL;
     }
 
@@ -494,7 +494,7 @@ void agregarParametro(Parametro **listaDeParametros, EspecificadorTipos especifi
     Parametro *nuevo = crearNodoParametro(especificadorDeclaracion, identificador, linea, columna);
 
     if (nuevo == NULL){
-        printf("Error: no se pudo crear el nuevo nodo de parametro.\n");
+        fprintf(stderr, "Error: no se pudo crear el nuevo nodo de parametro.\n");
         return; // En caso de error en la creacion del nodo
     }
 
@@ -515,7 +515,7 @@ void agregarParametro(Parametro **listaDeParametros, EspecificadorTipos especifi
 char *imprimirParametros(Parametro *listaDeParametros){
     char *parametros = (char *)malloc(256);
     if (parametros == NULL) {
-        printf("Error: No se pudo asignar memoria para los parametros\n");
+        fprintf(stderr, "Error: No se pudo asignar memoria para los parametros\n");
         return NULL;
     }
 
@@ -594,7 +594,7 @@ int validarListasDeParametros(Parametro* listaDeParametrosEncontrados, Parametro
 char *imprimirParametrosSinIdentificador(Parametro *listaDeParametros){
     char *parametros = (char *)malloc(256);
     if (parametros == NULL){
-        printf("Error: No se pudo asignar memoria para los parametros\n");
+        fprintf(stderr, "Error: No se pudo asignar memoria para los parametros\n");
         return NULL;
     }
 
@@ -660,7 +660,7 @@ NodoFuncion *crearNodoFuncion(Parametro *listaDeParametros, EspecificadorTipos r
     // Asignar memoria para un nuevo nodo de tipo NodoFuncion
     NodoFuncion *nuevo = (NodoFuncion *)malloc(sizeof(NodoFuncion));
     if (nuevo == NULL){
-        printf("Error: no se pudo asignar memoria para el nuevo nodo de funcion.\n");
+        fprintf(stderr, "Error: no se pudo asignar memoria para el nuevo nodo de funcion.\n");
         return NULL;
     }
 
@@ -675,7 +675,7 @@ NodoFuncion *crearNodoFuncion(Parametro *listaDeParametros, EspecificadorTipos r
 
 void agregarFuncion(NodoSimbolo **lista, NodoSimbolo **tablaSimbolos, EspecificadorTipos retorno, NodoSimbolo **nodoGenericoFuncion, const int linea, tipoFuncion tipogramatica, const int columna){   
     if (nodoGenericoFuncion == NULL){
-        printf("Error: nodoGenericoFuncion es NULL.\n");
+        fprintf(stderr, "Error: nodoGenericoFuncion es NULL.\n");
         return;
     }
 
@@ -876,7 +876,7 @@ void llenarNodoGenericoFuncion(NodoSimbolo **nodoGenericoFuncion, const char *id
     NodoFuncion *nuevaFuncion = crearNodoFuncion(*listaDeParametros, especificadorVacio, OTRO);
 
     if (nuevaFuncion == NULL){
-        printf("Error al crear la funcion\n");
+        fprintf(stderr, "Error al crear la funcion\n");
         return;
     }
 
