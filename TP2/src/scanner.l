@@ -506,6 +506,7 @@ void liberarPalabrasReservadas(NodoPalabraReservada *lista) {
 NodoConstanteEntera* crearNodoConstanteEntera(const char *constanteEntera) {
     NodoConstanteEntera *nuevoNodoConstanteEntera = (NodoConstanteEntera *)malloc(sizeof(NodoConstanteEntera));
     nuevoNodoConstanteEntera->constanteEntera = copiarCadena(constanteEntera);
+    nuevoNodoConstanteEntera->siguiente = NULL;
     return nuevoNodoConstanteEntera;
 }
 
