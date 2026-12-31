@@ -87,8 +87,7 @@ void lexer(FILE* input_file, FILE* output_file) {
     int estado = ESTADO_INICIAL;
     int largo = 0; // caracteres leidos de la palabra actual
     while((c = fgetc(input_file)) != EOF){
-        if(c == ' ' || c == '	' || c == '
-' || c == '')
+        if(c == ' ' || c == '\t' || c == '\n' || c == '\r')
             continue; // los espacios y saltos de linea no forman parte de la palabra
         if(c != CENTINELA){
             fputc(c, output_file);
@@ -113,15 +112,13 @@ int main(int argc, char* argv[]) {
 
     FILE* input_file = fopen(ruta_entrada, "r");
     if(input_file == NULL) {
-        printf("Error al intentar abrir el archivo %s
-", ruta_entrada);
+        printf("Error al intentar abrir el archivo %s\n", ruta_entrada);
         return EXIT_FAILURE;
     }
 
     FILE* output_file = fopen(ruta_salida, "w");
     if(output_file == NULL) {
-        printf("Error al intentar crear el archivo %s
-", ruta_salida);
+        printf("Error al intentar crear el archivo %s\n", ruta_salida);
         fclose(input_file); // Cerrar el archivo de entrada
         return EXIT_FAILURE;
     }
